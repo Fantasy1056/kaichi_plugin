@@ -9,17 +9,6 @@
 
 ---
 
-## 快速开始
-
-1. 双击 `SNAP Standalone.exe`。程序按下列顺序自动寻找插件：
-   `程序目录\SNAP.vst3` → `程序目录\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`
-   → `程序目录\SNAP_v1.2.4_Windows.vst3` → 项目里的 `test\SNAP.vst3\...`
-   → `C:\Users\10998\Downloads\SNAP_v1.2.4_Windows.vst3`。
-   也可以用命令行指定：`"SNAP Standalone.exe" "D:\x\SNAP.vst3"`。
-2. 窗口打开后插件界面直接可用（旋钮、踩钉、预设下拉框都正常工作）。
-3. 默认使用系统默认录音/播放设备（示例机器上是 Focusrite USB Audio），48 kHz、64 帧缓冲。
-   要换设备：工具栏 **音频设置...**。
-
 ## 界面说明
 
 | 位置 | 功能 |
