@@ -123,9 +123,8 @@ SNAP_Standalone\
   dist\                              ← 打包好的发布目录（exe + 文档 + 截图）
   build.ps1                          ← 一键重新编译
   src\                               ← 全部源码
-  ref\vst3sdk\                       ← VST3 3.8 头文件与参考实现
   test\SNAP.vst3\                    ← 插件 bundle 形式副本
-  tools\                             ← 抓头文件、截图、模拟点击等辅助脚本
+  tools\                             ← 截图、模拟点击等辅助脚本
 ```
 
 ### 源码说明（`src\`）
@@ -148,8 +147,10 @@ SNAP_Standalone\
 
 * 不含 **SNAP 插件本体**（`SNAP_v1.2.4_Windows.vst3`，版权归 Kaichi）——
   从官方页面下载：<https://kaichi-naito.github.io/website/Plugin.html>
-* 不含 **Steinberg VST3 SDK 头文件**（`ref\vst3sdk\`）——运行 `tools\fetch_vst3_ref.ps1` 自动抓取。
 * 不含编译产物（`bin\`、`dist\`），用 `build.ps1` 自己生成。
+
+VST3 的接口约定（IID、结构体布局、方法顺序）在开发阶段就已固化进 `src\Vst3Interop.cs` 等源码，
+编译和运行都**不需要**任何 VST3 SDK 文件。
 
 克隆之后：把插件放到 `test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`（或程序目录），再跑 `build.ps1`。
 

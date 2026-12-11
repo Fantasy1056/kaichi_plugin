@@ -134,9 +134,8 @@ SNAP_Standalone\
   dist\                              ← packaged release (exe + docs + screenshots)
   build.ps1                          ← one-command rebuild
   src\                               ← all sources
-  ref\vst3sdk\                       ← VST3 3.8 headers and reference implementation
   test\SNAP.vst3\                    ← the plug-in as a proper bundle
-  tools\                             ← helper scripts (header fetch, screenshots, click tests)
+  tools\                             ← helper scripts (screenshots, click tests)
 ```
 
 ### Sources (`src\`)
@@ -159,8 +158,10 @@ Sources and docs only:
 
 * **No plug-in binary.** `SNAP_v1.2.4_Windows.vst3` belongs to Kaichi - download it from
   <https://kaichi-naito.github.io/website/Plugin.html>.
-* **No Steinberg VST3 SDK headers** (`ref\vst3sdk\`). Run `tools\fetch_vst3_ref.ps1` to fetch them.
 * **No build output** (`bin\`, `dist\`) - `build.ps1` produces it.
+
+The VST3 contract (IIDs, struct layouts, method order) was baked into the sources
+(`src\Vst3Interop.cs` and friends) during development; building and running need **no** VST3 SDK file.
 
 After cloning: put the plug-in at `test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3` (or next to the
 executable) and run `build.ps1`.

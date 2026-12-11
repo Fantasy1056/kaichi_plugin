@@ -13,7 +13,7 @@ crash.log
 
 # local-only material
 # test/  - the plug-in binary is not redistributed
-# ref/   - Steinberg VST3 SDK headers, fetched by tools/fetch_vst3_ref.ps1
+# ref/   - local reference material; never needed to build or run
 test/
 ref/
 repo/
