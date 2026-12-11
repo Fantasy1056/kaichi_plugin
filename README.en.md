@@ -10,6 +10,20 @@ can play without opening a DAW.
 
 ---
 
+## Quick start
+
+1. Double-click `SNAP Standalone.exe`. Lookup order (**root = the folder holding the exe**):
+   1. a path passed on the command line (`"SNAP Standalone.exe" "D:\x\SNAP.vst3"`)
+   2. **`root\SNAP_v1.2.4_Windows.vst3`** ← recommended: drop the plug-in next to the exe
+   3. `root\SNAP.vst3`, `root\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`
+   4. the path remembered from a previous run (`plugin=` in `settings.ini`)
+   5. development-tree fallbacks: `..\SNAP_v1.2.4_Windows.vst3`, `..\test\SNAP.vst3\...`
+
+   So the easy layout is: `SNAP Standalone.exe` and `SNAP_v1.2.4_Windows.vst3` in the same folder.
+2. The plug-in editor is live immediately (knobs, footswitches and the preset menu all work).
+3. Audio defaults to the system capture/render devices (Focusrite USB Audio on the test machine),
+   48 kHz, 64-frame buffer. Change it in **Audio Settings...**.
+
 ## User interface
 
 | Item | What it does |

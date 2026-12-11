@@ -216,28 +216,41 @@ namespace SnapHost
         // ------------------------------------------------------------------
         // Startup
         // ------------------------------------------------------------------
+        /// <summary>
+        /// Finds the plug-in. The "root" folder is the one holding the executable, so the
+        /// expected layout is simply:
+        ///     SNAP Standalone.exe
+        ///     SNAP_v1.2.4_Windows.vst3      &lt;- drop the plug-in next to the exe
+        /// </summary>
         private static string ResolvePluginPath(string explicitPath, string savedPath)
         {
+            string root = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+
             List<string> candidates = new List<string>();
             if (!string.IsNullOrEmpty(explicitPath)) candidates.Add(explicitPath);
+
+            // 1) the program's own root folder (this is the supported layout)
+            candidates.Add(Path.Combine(root, "SNAP_v1.2.4_Windows.vst3"));
+            candidates.Add(Path.Combine(root, "SNAP.vst3"));
+            candidates.Add(Path.Combine(root, @"SNAP.vst3\Contents\x86_64-win\SNAP.vst3"));
+
+            // 2) a plug-in path remembered from a previous run
             if (!string.IsNullOrEmpty(savedPath)) candidates.Add(savedPath);
-
-            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            candidates.Add(Path.Combine(baseDir, "SNAP.vst3"));
-            candidates.Add(Path.Combine(baseDir, @"SNAP.vst3\Contents\x86_64-win\SNAP.vst3"));
-            candidates.Add(Path.Combine(baseDir, "SNAP_v1.2.4_Windows.vst3"));
-
-            string parent = Directory.GetParent(baseDir.TrimEnd('\\')).FullName;
-            candidates.Add(Path.Combine(parent, @"test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3"));
-            candidates.Add(Path.Combine(Path.GetDirectoryName(parent) ?? parent, "SNAP_v1.2.4_Windows.vst3"));
-            candidates.Add(@"C:\Users\10998\Downloads\SNAP_v1.2.4_Windows.vst3");
-            candidates.Add(@"C:\Users\10998\Downloads\SNAP_Standalone\test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3");
+            string parent = Path.GetDirectoryName(root);
+            if (!string.IsNullOrEmpty(parent))
+            {
+                candidates.Add(Path.Combine(parent, "SNAP_v1.2.4_Windows.vst3"));
+                candidates.Add(Path.Combine(parent, @"test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3"));
+                candidates.Add(Path.Combine(parent, @"SNAP.vst3\Contents\x86_64-win\SNAP.vst3"));
+            }
 
             foreach (string c in candidates)
             {
                 if (!string.IsNullOrEmpty(c) && File.Exists(c)) return c;
             }
-            return candidates[0] ?? "";
+
+            // nothing found: report where the plug-in is expected to be
+            return Path.Combine(root, "SNAP_v1.2.4_Windows.vst3");
         }
 
         private void LoadPlugin()
@@ -246,10 +259,13 @@ namespace SnapHost
             int block = engine != null && engine.BlockFrames > 0 ? engine.BlockFrames : settings.BlockFrames;
 
             host = new Vst3Host();
+            Log("plugin path: " + pluginPath);
             if (!host.Load(pluginPath, block, rate))
             {
                 string msg = L.T("无法加载插件：", "Could not load the plug-in:") + "\r\n" + pluginPath + "\r\n\r\n"
-                           + (host.LastError ?? "unknown error");
+                           + L.T("请把 SNAP_v1.2.4_Windows.vst3 放到程序所在的根目录（与 exe 同一层）。",
+                                 "Put SNAP_v1.2.4_Windows.vst3 into the program's root folder (next to the exe).")
+                           + "\r\n\r\n" + (host.LastError ?? "unknown error");
                 Log("Load failed: " + host.LastError);
                 ShowFallback(msg);
                 return;
