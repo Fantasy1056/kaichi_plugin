@@ -74,7 +74,7 @@ Set-Location -Path <project root>
 Implementation notes: ASIO drivers are apartment-threaded COM classes, so they must be created on a
 dedicated **STA thread** and instantiated with **the driver's own CLSID used as the IID**
 (`IClassFactory::CreateInstance`). Drivers come with two vtable layouts (`0=init` or
-`0=QI,1:AddRef,2:Release,3:init,…`), which the host detects at run time. A driver that faults during
+`0=QI,1=AddRef,2=Release,3=init,…`), which the host detects at run time. A driver that faults during
 `init` is contained with `[HandleProcessCorruptedStateExceptions]`, so it only fails the start
 instead of killing the app.
 
