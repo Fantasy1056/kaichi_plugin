@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Exe = 'C:\Users\10998\Downloads\SNAP_Standalone\bin\SNAP Standalone.exe',
     [string]$OutPng = 'C:\Users\10998\Downloads\SNAP_Standalone\bin\screenshot.png',
     [int]$WaitSeconds = 7,

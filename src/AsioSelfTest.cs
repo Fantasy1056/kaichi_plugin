@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // AsioSelfTest.cs -- verification harness for Asio.cs
 //
 //   csc /platform:x64 /nologo /optimize+ /out:bin\asio_test.exe src\Asio.cs src\AsioSelfTest.cs
