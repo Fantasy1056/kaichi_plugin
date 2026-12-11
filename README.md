@@ -11,16 +11,16 @@
 
 ## 快速开始
 
-1. 双击 `SNAP Standalone.exe`。查找顺序（**根目录 = exe 所在目录**）：
-   1. 命令行传入的路径（`"SNAP Standalone.exe" "D:\x\SNAP.vst3"`）
-   2. **`根目录\SNAP_v1.2.4_Windows.vst3`** ← 推荐，把插件直接放在 exe 旁边
-   3. `根目录\SNAP.vst3`、`根目录\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`
-   4. 上次使用过的路径（`settings.ini` 里的 `plugin=`）
-   5. 开发目录兜底：`上级目录\SNAP_v1.2.4_Windows.vst3`、`上级目录\test\SNAP.vst3\...`
+1. 重新编译
 
-   所以最省事的用法就是：`SNAP Standalone.exe` 和 `SNAP_v1.2.4_Windows.vst3` 放在同一个文件夹里。
-2. 窗口打开后插件界面直接可用（旋钮、踩钉、预设下拉框都正常工作）。
-3. 默认使用系统默认录音/播放设备（示例机器上是 Focusrite USB Audio），48 kHz、64 帧缓冲。
+``` powershell（以管理员身份运行）
+Set-ExecutionPolicy RemoteSigned
+Set-Location -Path 根目录
+.\build.ps1
+```
+2. 将插件放在bin目录下，双击 `SNAP Standalone.exe`。
+3. 窗口打开后插件界面直接可用（旋钮、踩钉、预设下拉框都正常工作）。
+4. 默认使用系统默认录音/播放设备（示例机器上是 Focusrite USB Audio），48 kHz、64 帧缓冲。
    要换设备：工具栏 **音频设置...**。
 
 ## 界面说明
@@ -120,11 +120,8 @@ SNAP_Standalone\
   bin\SNAP Standalone.exe            ← 主程序
   bin\SNAP Host Diagnostics.exe      ← 命令行自检（加载/建窗口/跑音频/存取状态）
   bin\app.log                        ← 运行日志（加载/尺寸/参数改动/音频统计）
-  dist\                              ← 打包好的发布目录（exe + 文档 + 截图）
   build.ps1                          ← 一键重新编译
   src\                               ← 全部源码
-  test\SNAP.vst3\                    ← 插件 bundle 形式副本
-  tools\                             ← 截图、模拟点击等辅助脚本
 ```
 
 ### 源码说明（`src\`）
@@ -151,17 +148,6 @@ SNAP_Standalone\
 
 VST3 的接口约定（IID、结构体布局、方法顺序）在开发阶段就已固化进 `src\Vst3Interop.cs` 等源码，
 编译和运行都**不需要**任何 VST3 SDK 文件。
-
-克隆之后：把插件放到 `test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`（或程序目录），再跑 `build.ps1`。
-
-## 重新编译
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
-```
-
-只用系统自带 .NET Framework 4.8 的 `csc.exe`（C# 5 语法），**不需要** Visual Studio、
-.NET SDK、C++ 工具链或联网。`src\Asio.cs` 存在时会自动带 `/define:HAVE_ASIO`。
 
 ## 已知限制
 

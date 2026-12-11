@@ -12,16 +12,17 @@ can play without opening a DAW.
 
 ## Quick start
 
-1. Double-click `SNAP Standalone.exe`. Lookup order (**root = the folder holding the exe**):
-   1. a path passed on the command line (`"SNAP Standalone.exe" "D:\x\SNAP.vst3"`)
-   2. **`root\SNAP_v1.2.4_Windows.vst3`** ← recommended: drop the plug-in next to the exe
-   3. `root\SNAP.vst3`, `root\SNAP.vst3\Contents\x86_64-win\SNAP.vst3`
-   4. the path remembered from a previous run (`plugin=` in `settings.ini`)
-   5. development-tree fallbacks: `..\SNAP_v1.2.4_Windows.vst3`, `..\test\SNAP.vst3\...`
+1. Rebuild
 
-   So the easy layout is: `SNAP Standalone.exe` and `SNAP_v1.2.4_Windows.vst3` in the same folder.
-2. The plug-in editor is live immediately (knobs, footswitches and the preset menu all work).
-3. Audio defaults to the system capture/render devices (Focusrite USB Audio on the test machine),
+``` powershell (run as Administrator)
+Set-ExecutionPolicy RemoteSigned
+Set-Location -Path <project root>
+.\build.ps1
+```
+
+2. Put the plug-in into the `bin` folder, then double-click `SNAP Standalone.exe`.
+3. The plug-in editor is live immediately (knobs, footswitches and the preset menu all work).
+4. Audio defaults to the system capture/render devices (Focusrite USB Audio on the test machine),
    48 kHz, 64-frame buffer. Change it in **Audio Settings...**.
 
 ## User interface
@@ -73,7 +74,7 @@ can play without opening a DAW.
 Implementation notes: ASIO drivers are apartment-threaded COM classes, so they must be created on a
 dedicated **STA thread** and instantiated with **the driver's own CLSID used as the IID**
 (`IClassFactory::CreateInstance`). Drivers come with two vtable layouts (`0=init` or
-`0=QI,1=AddRef,2=Release,3=init,…`), which the host detects at run time. A driver that faults during
+`0=QI,1:AddRef,2:Release,3:init,…`), which the host detects at run time. A driver that faults during
 `init` is contained with `[HandleProcessCorruptedStateExceptions]`, so it only fails the start
 instead of killing the app.
 
@@ -131,11 +132,8 @@ SNAP_Standalone\
   bin\SNAP Standalone.exe            ← the application
   bin\SNAP Host Diagnostics.exe      ← console self-test (load / window / audio / state)
   bin\app.log                        ← runtime log (load, sizes, parameter edits, audio stats)
-  dist\                              ← packaged release (exe + docs + screenshots)
   build.ps1                          ← one-command rebuild
   src\                               ← all sources
-  test\SNAP.vst3\                    ← the plug-in as a proper bundle
-  tools\                             ← helper scripts (screenshots, click tests)
 ```
 
 ### Sources (`src\`)
@@ -162,19 +160,6 @@ Sources and docs only:
 
 The VST3 contract (IIDs, struct layouts, method order) was baked into the sources
 (`src\Vst3Interop.cs` and friends) during development; building and running need **no** VST3 SDK file.
-
-After cloning: put the plug-in at `test\SNAP.vst3\Contents\x86_64-win\SNAP.vst3` (or next to the
-executable) and run `build.ps1`.
-
-## Rebuilding
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
-```
-
-Only the .NET Framework 4.8 `csc.exe` that ships with Windows is used (C# 5 syntax). No Visual
-Studio, no .NET SDK, no C++ toolchain, no network access. `/define:HAVE_ASIO` is added automatically
-when `src\Asio.cs` is present.
 
 ## Known limitations
 
