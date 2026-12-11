@@ -1,0 +1,7 @@
+# normalise to LF in the repository, keep the working tree native
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.exe binary
+*.dll binary
+*.vst3 binary
