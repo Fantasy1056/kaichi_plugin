@@ -1,0 +1,56 @@
+11:41:03.026  audio started: WASAPI shared 48000 Hz / 64 frames
+11:41:03.101  loaded ok: SNAP 1.2.4 sdk=VST 3.8.0 rate=48000 block=64 mode=Shared lang=en
+11:41:03.733  view attached: 1034x659
+11:41:03.773  view resize request: 1034x659
+11:41:05.362  audio diag: blocks=1106 IN[min=0.000973 max=0.001551 mean=0.001223 rms=0.001238 s0=0.001551 s1=0.001539 s2=0.001529 s3=0.001516] OUT[min=-0.002928 max=0.007214 mean=0.000826 rms=0.002771]
+11:41:05.362  asio detect: 
+11:41:05.362  asio channels: 
+11:41:05.364    channels=2 CH1[min=-0.000005 max=0.000005 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:41:07.388  audio diag: blocks=2241 IN[min=-0.000745 max=-0.000441 mean=-0.000584 rms=0.000592 s0=-0.000745 s1=-0.000744 s2=-0.000728 s3=-0.000732] OUT[min=-0.009141 max=0.000525 mean=-0.003756 rms=0.004710]
+11:41:07.389  asio detect: 
+11:41:07.389  asio channels: 
+11:41:07.389    channels=2 CH1[min=-0.000006 max=0.000005 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:41:09.417  audio diag: blocks=3449 IN[min=-0.000261 max=0.000362 mean=0.000003 rms=0.000223 s0=-0.000261 s1=-0.000255 s2=-0.000250 s3=-0.000242] OUT[min=0.002930 max=0.011894 mean=0.005013 rms=0.005736]
+11:41:09.417  asio detect: 
+11:41:09.418  asio channels: 
+11:41:09.418    channels=2 CH1[min=-0.000005 max=0.000006 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:41:11.452  audio diag: blocks=4522 IN[min=-0.000118 max=0.000471 mean=0.000275 rms=0.000336 s0=-0.000118 s1=-0.000110 s2=-0.000106 s3=-0.000100] OUT[min=-0.002739 max=0.012222 mean=0.003306 rms=0.005519]
+11:41:11.452  asio detect: 
+11:41:11.452  asio channels: 
+11:41:11.453    channels=2 CH1[min=-0.000007 max=0.000004 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:36.325  audio started: WASAPI shared 48000 Hz / 64 frames
+11:42:36.403  loaded ok: SNAP 1.2.4 sdk=VST 3.8.0 rate=48000 block=64 mode=Shared lang=zh
+11:42:37.052  view attached: 1034x659
+11:42:37.093  view resize request: 1034x659
+11:42:38.683  audio diag: blocks=1215 IN[min=-0.000169 max=0.000462 mean=0.000186 rms=0.000288 s0=-0.000169 s1=-0.000162 s2=-0.000154 s3=-0.000153] OUT[min=-0.002062 max=0.012257 mean=0.003807 rms=0.005499]
+11:42:38.683  asio detect: 
+11:42:38.683  asio channels: 
+11:42:38.685    channels=2 CH1[min=-0.000005 max=0.000004 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:40.722  audio diag: blocks=2745 IN[min=0.000366 max=0.000509 mean=0.000469 rms=0.000470 s0=0.000366 s1=0.000377 s2=0.000392 s3=0.000401] OUT[min=-0.004845 max=-0.000191 mean=-0.003125 rms=0.003446]
+11:42:40.722  asio detect: 
+11:42:40.724  asio channels: 
+11:42:40.724    channels=2 CH1[min=-0.000004 max=0.000006 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:42.756  audio diag: blocks=4275 IN[min=0.000477 max=0.000703 mean=0.000566 rms=0.000569 s0=0.000485 s1=0.000481 s2=0.000477 s3=0.000479] OUT[min=-0.005201 max=0.001868 mean=-0.001048 rms=0.002650]
+11:42:42.756  asio detect: 
+11:42:42.756  asio channels: 
+11:42:42.757    channels=2 CH1[min=-0.000005 max=0.000004 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:44.785  audio diag: blocks=5794 IN[min=0.000401 max=0.000965 mean=0.000756 rms=0.000780 s0=0.000950 s1=0.000949 s2=0.000954 s3=0.000952] OUT[min=-0.001597 max=0.009690 mean=0.004585 rms=0.006359]
+11:42:44.785  asio detect: 
+11:42:44.785  asio channels: 
+11:42:44.786    channels=2 CH1[min=-0.000005 max=0.000005 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:45.710  audio started: WASAPI shared 48000 Hz / 64 frames
+11:42:45.785  loaded ok: SNAP 1.2.4 sdk=VST 3.8.0 rate=48000 block=64 mode=Shared lang=en
+11:42:46.428  view attached: 1034x659
+11:42:46.477  view resize request: 1034x659
+11:42:48.062  audio diag: blocks=1223 IN[min=0.000303 max=0.000950 mean=0.000655 rms=0.000690 s0=0.000934 s1=0.000942 s2=0.000943 s3=0.000944] OUT[min=-0.001099 max=0.009382 mean=0.003248 rms=0.005185]
+11:42:48.062  asio detect: 
+11:42:48.062  asio channels: 
+11:42:48.064    channels=2 CH1[min=-0.000006 max=0.000005 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:50.092  audio diag: blocks=2561 IN[min=-0.000430 max=-0.000132 mean=-0.000288 rms=0.000302 s0=-0.000430 s1=-0.000422 s2=-0.000424 s3=-0.000421] OUT[min=-0.000848 max=0.003795 mean=0.001954 rms=0.002457]
+11:42:50.092  asio detect: 
+11:42:50.092  asio channels: 
+11:42:50.094    channels=2 CH1[min=-0.000005 max=0.000008 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]
+11:42:52.122  audio diag: blocks=3776 IN[min=-0.000950 max=0.000530 mean=-0.000030 rms=0.000518 s0=0.000530 s1=0.000518 s2=0.000503 s3=0.000488] OUT[min=-0.027897 max=0.001094 mean=-0.004557 rms=0.010040]
+11:42:52.122  asio detect: 
+11:42:52.122  asio channels: 
+11:42:52.123    channels=2 CH1[min=-0.000005 max=0.000003 mean=0.000000 rms=0.000002] CH2[rms=0.000000 pk=0.000000] CH3[rms=0.000000 pk=0.000000] CH4[rms=0.000000 pk=0.000000]

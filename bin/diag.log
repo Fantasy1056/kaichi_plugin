@@ -1,0 +1,15 @@
+﻿mode=params
+module=0x7FF9264E0000
+InitDll=645059585
+factory=0x1466180
+cid0=01efcdab8291ebfa4b636861536e4e6d cat='Audio Module Class'
+createInstance r=0 component=0x1457CF0
+hostApp=0x148A570
+calling initialize(context=0x148A570)
+    [cb] queryInterface(cc95e5582ddb69498b6aaf8c36a664e5) -> supported
+initialize -> 0
+controller=0x1496E60
+    [cb] queryInterface(cc95e5582ddb69498b6aaf8c36a664e5) -> supported
+    [cb] IHostApplication::getName
+params=0
+DONE params
