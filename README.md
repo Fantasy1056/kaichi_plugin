@@ -13,7 +13,9 @@
 
 1. 重新编译
 
-``` powershell（以管理员身份运行）
+```
+powershell（以管理员身份运行）
+
 Set-ExecutionPolicy RemoteSigned
 Set-Location -Path 根目录
 .\build.ps1
