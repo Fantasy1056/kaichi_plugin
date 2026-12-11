@@ -14,7 +14,9 @@ can play without opening a DAW.
 
 1. Rebuild
 
-``` powershell (run as Administrator)
+```
+powershell (run as Administrator)
+
 Set-ExecutionPolicy RemoteSigned
 Set-Location -Path <project root>
 .\build.ps1
